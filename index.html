@@ -26,6 +26,8 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
 @media (max-width:900px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;height:clamp(300px,92vw,560px);flex:none}.scene{width:132vw;right:-16vw;top:calc(50% - 62.5vw)}.sticky{position:static!important}.swrap{bottom:14px!important}}
 @media (max-width:600px){.loire{flex-direction:column}.loire li{padding:0 0 16px 34px}.loire i{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}.navlinks{width:100%;justify-content:space-between;gap:8px 12px!important;font-size:15px!important}.hcta{display:none!important}.mcall{display:flex}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.tiles figcaption{font-size:13px!important}.chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.chips button{flex:none}.plate{padding:26px 20px 22px!important}}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.mqt{display:flex;width:max-content;animation:mq var(--d,60s) linear infinite}.mq:hover .mqt,.mq:focus-within .mqt{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mqt{animation:none!important}.mqdup{display:none!important}}
 </style>
 
 </head>
@@ -263,33 +265,22 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:36px">
       <h2 class="ttl" style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;text-wrap:balance">Ils lui ont fait confiance</h2>
       <div style="display:flex;align-items:center;gap:16px">
-        <div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:56px;line-height:1;color:#171615">4,7<span style="font-size:24px;color:#5d5852">/5</span></div>
-        <div style="font-size:15px;line-height:1.35;color:#3d3935"><span style="color:#e8602d;letter-spacing:3px;font-size:16px">★★★★★</span><br>28 avis clients sur Pages Jaunes</div>
+        <div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:56px;line-height:1;color:#171615">{{avisNote}}<span style="font-size:24px;color:#5d5852">/5</span></div>
+        <div style="font-size:15px;line-height:1.35;color:#3d3935"><span style="color:#e8602d;letter-spacing:3px;font-size:16px">★★★★★</span><br>{{avisCount}} avis clients sur Pages Jaunes</div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px">
-      <figure class="rv" style="margin:0;padding:24px 24px 22px;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;display:flex;flex-direction:column;gap:14px">
-        <div aria-label="5 sur 5" style="color:#e8602d;font-size:18px;letter-spacing:3px">★★★★★</div>
-        <blockquote style="margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance">« À appeler sans hésiter »</blockquote>
-        <figcaption style="margin-top:auto;font-size:14px;color:#5d5852">lena.lebras, 18 août 2026</figcaption>
-      </figure>
-      <figure class="rv" style="margin:0;padding:24px 24px 22px;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;display:flex;flex-direction:column;gap:14px">
-        <div aria-label="5 sur 5" style="color:#e8602d;font-size:18px;letter-spacing:3px">★★★★★</div>
-        <blockquote style="margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance">« Travail extrêmement sérieux et impeccable »</blockquote>
-        <figcaption style="margin-top:auto;font-size:14px;color:#5d5852">matthieu.keller, 12 juin 2026</figcaption>
-      </figure>
-      <figure class="rv" style="margin:0;padding:24px 24px 22px;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;display:flex;flex-direction:column;gap:14px">
-        <div aria-label="5 sur 5" style="color:#e8602d;font-size:18px;letter-spacing:3px">★★★★★</div>
-        <blockquote style="margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance">« Travail propre et de qualité, délais respectés »</blockquote>
-        <figcaption style="margin-top:auto;font-size:14px;color:#5d5852">jerem.guerin, 26 mars 2026</figcaption>
-      </figure>
-      <figure class="rv" style="margin:0;padding:24px 24px 22px;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;display:flex;flex-direction:column;gap:14px">
-        <div aria-label="5 sur 5" style="color:#e8602d;font-size:18px;letter-spacing:3px">★★★★★</div>
-        <blockquote style="margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance">« Fiable, minutieux et travaille très proprement »</blockquote>
-        <figcaption style="margin-top:auto;font-size:14px;color:#5d5852">Spirou37, 27 octobre 2023</figcaption>
-      </figure>
+    <div class="mq" role="region" aria-label="Avis clients" tabindex="0">
+      <div class="mqt" style="--d:{{avisDur}}">
+        <sc-for list="{{avisItems}}" as="r" hint-placeholder-count="12">
+          <figure class="{{r.dupCls}}" aria-hidden="{{r.dup}}" style="flex:0 0 min(300px,78vw);box-sizing:border-box;margin:0 20px 0 0;padding:24px 24px 22px;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;display:flex;flex-direction:column;gap:14px">
+            <div aria-label="5 sur 5" style="color:#e8602d;font-size:18px;letter-spacing:3px">★★★★★</div>
+            <blockquote style="margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance">« {{r.t}} »</blockquote>
+            <figcaption style="margin-top:auto;font-size:14px;color:#5d5852">Client, {{r.d}}</figcaption>
+          </figure>
+        </sc-for>
+      </div>
     </div>
-    <p style="margin:24px 0 0;font-size:15px;color:#5d5852">Extraits d'avis publiés par des clients sur <a href="https://www.pagesjaunes.fr/pros/57385075" target="_blank" rel="noopener" style="color:#171615;font-weight:600;display:inline-block;min-height:44px;line-height:44px">la fiche Pages Jaunes d'Alex'tricité &amp;Co</a>, note relevée le 28 novembre 2026.</p>
+    <p style="margin:24px 0 0;font-size:15px;color:#5d5852">Extraits d'avis publiés par des clients sur <a href="https://www.pagesjaunes.fr/pros/57385075" target="_blank" rel="noopener" style="color:#171615;font-weight:600;display:inline-block;min-height:44px;line-height:44px">la fiche Pages Jaunes d'Alex'tricité &amp;Co</a>, note relevée le {{avisDate}}.</p>
   </div>
 </section>
 
@@ -407,7 +398,21 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
 <script type="text/plain" id="logic">class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { on: true, sel: 'irve', filter: 'tous' };
+    this.state = { on: true, sel: 'irve', filter: 'tous', avis: {
+      note: '4,7', count: 28, date: '28 novembre 2026',
+      items: [
+        { t: 'À appeler sans hésiter', d: 'août 2026' }, { t: 'Travail extrêmement sérieux et impeccable', d: 'juin 2026' },
+        { t: "C'est un électricien qualifié", d: 'juin 2026' }, { t: 'Travail propre et de qualité, délais respectés', d: 'mars 2026' },
+        { t: 'Très bon artisan de qualité et de confiance', d: 'mars 2026' }, { t: 'Je recommande sans hésitation', d: 'février 2026' },
+        { t: 'Très efficace, et sympathique', d: 'novembre 2023' }, { t: 'Fiable, minutieux et travaille très proprement', d: 'octobre 2023' },
+        { t: 'Travail sérieux et soigné', d: 'mai 2023' }, { t: 'Rien à redire !', d: 'avril 2023' },
+        { t: 'Un artisan en qui on peut faire entièrement confiance', d: 'février 2022' }, { t: 'Rapide et efficace', d: 'août 2021' }
+      ] } };
+    try {
+      fetch('avis.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+        if (j && j.items && j.items.length && j.note) this.setState({ avis: j });
+      }).catch(() => {});
+    } catch (e) {}
   }
   renderVals() {
     const st = this.state || {};
@@ -459,7 +464,10 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
       return Object.assign({}, f, { on: x, pick: () => this.setState({ filter: f.id }), bg: x ? '#171615' : '#fbfaf8', fg: x ? '#f3efe8' : '#1a1918', border: x ? '#171615' : '#cfc9c0' });
     });
     const shown = projects.filter((p) => filter === 'tous' || p.cats.indexOf(filter) >= 0).map((p) => Object.assign({}, p, { single: !p.pair, tags: p.tags.map((k) => T[k]) }));
+    const av = st.avis;
+    const avisItems = av.items.map((x) => Object.assign({}, x, { dup: 'false', dupCls: '' })).concat(av.items.map((x) => Object.assign({}, x, { dup: 'true', dupCls: ' mqdup' })));
     return {
+      avisNote: av.note, avisCount: av.count, avisDate: av.date, avisItems: avisItems, avisDur: (av.items.length * 6) + 's',
       on: on,
       services: services,
       filters: filters,
