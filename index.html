@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex'tricité & Co</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Saira+Stencil+One&display=swap">
+<style>
+body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:hover{color:#e8602d}
+.tex{background-image:url(assets/plaster.webp);background-size:192px}
+.lo{animation:lon 1.2s cubic-bezier(.2,.7,.2,1) both}@keyframes lon{0%{opacity:0}6%{opacity:.55}11%{opacity:.15}20%{opacity:.8}27%{opacity:.62}100%{opacity:1}}
+.w{display:inline-block;animation:won 1.5s ease-out both}@keyframes won{0%{opacity:.07;text-shadow:none}18%{opacity:1;text-shadow:0 0 22px rgba(255,205,150,.9)}24%{opacity:.35}34%{opacity:1}100%{opacity:1;text-shadow:0 0 0 rgba(255,205,150,0)}}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wire{stroke-dasharray:4410;animation:wire 2.15s linear .25s both,dim 1.4s ease 2.7s forwards}.head{stroke-dasharray:90 9999;animation:head 2.15s linear .25s both}@keyframes wire{from{stroke-dashoffset:4410}to{stroke-dashoffset:0}}@keyframes head{0%{stroke-dashoffset:90;opacity:1}94%{opacity:1}100%{stroke-dashoffset:-4320;opacity:0}}@keyframes dim{to{opacity:.3}}
+.torch{position:absolute;left:0;top:0;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,212,160,.15),rgba(255,212,160,.045) 42%,transparent 68%);transform:translate(var(--mx,-9999px),var(--my,-9999px));will-change:transform}.htext{pointer-events:none}.htext a,.htext p,.htext h1{pointer-events:auto}.spark{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6e6 0 22%,rgba(255,196,130,.55) 42%,transparent 72%);transform:translate(var(--mx,-999px),var(--my,-999px));transition:transform .16s cubic-bezier(.2,.7,.2,1)}@media (hover:none),(pointer:coarse){.torch,.spark{display:none}}
+.btn{transition:box-shadow .25s,transform .15s,filter .25s}.btn:hover{filter:brightness(1.06);color:#111;box-shadow:0 0 0 1px rgba(255,190,130,.45),0 12px 32px -10px rgba(232,96,45,.85)}.btn:active{transform:translateY(1px)}.ghost{transition:background .2s,color .2s}.ghost:hover{background:#f3efe8;color:#171615}
+.mod{transition:transform .15s}.mod:hover{transform:translateY(-2px)}.row{transition:background .2s}.row:hover{background:#fbfaf8}.chip{transition:background .2s,color .2s,border-color .2s}.chip:hover{border-color:#171615!important}.zoom img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{transform:scale(1.045)}
+.btn:focus-visible,.ghost:focus-visible,.mod:focus-visible,.row:focus-visible,.chip:focus-visible,.sw:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8602d;outline-offset:3px}
+.ttl::after{content:"";display:block;width:64px;height:3px;margin-top:16px;background:#e8602d;transform-origin:left}.lit{position:relative}.lit::after{content:"";position:absolute;inset:0;background:#0b0a09;opacity:0;pointer-events:none}
+.loire{display:flex;list-style:none;margin:0;padding:0}.loire li{flex:1 1 0;position:relative;padding:30px 10px 0 0}.loire i{position:absolute;left:0;right:0;top:8px;height:2px;background:#5d86a8}.loire b{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#171615;border:2px solid #5d86a8;box-sizing:border-box}
+.rail,.mcall{display:none}@media (min-width:1100px){.rail{display:block;position:fixed;left:26px;top:0;bottom:0;width:2px;background:rgba(140,130,120,.3);z-index:40;pointer-events:none}.rail i{position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(#ffd9a6,#e8602d);transform-origin:top;transform:scaleY(0)}.rail b{position:absolute;left:-5px;top:0;width:12px;height:12px;border-radius:50%;background:#fff3df;box-shadow:0 0 12px 3px rgba(255,170,90,.8)}}
+@supports (animation-timeline:view()){.rail i{animation:rg linear both;animation-timeline:scroll(root)}.rail b{animation:rh linear both;animation-timeline:scroll(root)}.ttl{animation:ttl linear both;animation-timeline:view();animation-range:entry 0% entry 100%}.ttl::after{animation:bar linear both;animation-timeline:view();animation-range:entry 40% cover 30%}.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 65%}.lit::after{animation:lit linear both;animation-timeline:view();animation-range:entry 0% entry 90%}.dawn{animation:dawn linear both;animation-timeline:view();animation-range:entry 0% entry 75%}.glow{animation:glw linear both;animation-timeline:view();animation-range:entry 30% cover 50%}}
+@keyframes rg{to{transform:scaleY(1)}}@keyframes rh{to{top:calc(100% - 12px)}}@keyframes ttl{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes rv{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes lit{from{opacity:.84}to{opacity:0}}@keyframes dawn{from{background-color:#171615}to{background-color:#f1eee9}}@keyframes glw{0%{text-shadow:none}55%{text-shadow:0 0 28px rgba(232,96,45,.95)}100%{text-shadow:0 0 12px rgba(232,96,45,.35)}}
+.scene{position:absolute;right:-8%;width:min(1180px,78vw);aspect-ratio:2091/1980;top:calc(46% - min(1180px,78vw)*.4734)}
+@media (max-width:900px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;height:clamp(300px,92vw,560px);flex:none}.scene{width:132vw;right:-16vw;top:calc(50% - 62.5vw)}.sticky{position:static!important}.swrap{bottom:14px!important}}
+@media (max-width:600px){.loire{flex-direction:column}.loire li{padding:0 0 16px 34px}.loire i{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}.navlinks{width:100%;justify-content:space-between;gap:8px 12px!important;font-size:15px!important}.hcta{display:none!important}.mcall{display:flex}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.tiles figcaption{font-size:13px!important}.chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.chips button{flex:none}.plate{padding:26px 20px 22px!important}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family:Archivo,'Helvetica Neue',Arial,sans-serif;color:#1a1918;background:#f1eee9;font-size:17px;line-height:1.55;overflow-x:clip">
+<div class="rail" aria-hidden="true"><i></i><b></b></div>
+
+<section class="hero" onMouseMove="{{torch}}" onMouseLeave="{{torchOff}}" style="position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:800px;background-color:#171615;color:#f3efe8;overflow:hidden">
+  <header style="position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:20px max(5vw,16px)">
+    <a href="#top" aria-label="Alex'tricité &amp; Co, accueil" style="display:block;line-height:0"><img src="assets/logo_nav.webp" alt="Alex'tricité &amp; Co" style="height:46px;width:auto"></a>
+    <nav class="navlinks" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;font-size:16px;font-weight:500">
+      <a href="#prestations" style="text-decoration:none;padding:10px 0">Prestations</a>
+      <a href="#realisations" style="text-decoration:none;padding:10px 0">Réalisations</a>
+      <a href="#artisan" style="text-decoration:none;padding:10px 0">L'artisan</a>
+      <a href="#contact" style="text-decoration:none;padding:10px 0">Contact</a>
+    </nav>
+    <a class="btn hcta" href="tel:+33658913140" style="display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;background:#e8602d;color:#111;text-decoration:none;font-weight:650;border-radius:3px;white-space:nowrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      06 58 91 31 40
+    </a>
+  </header>
+
+  <div class="stage" style="position:absolute;inset:0;overflow:hidden">
+    <div class="scene">
+      <sc-if value="{{on}}" hint-placeholder-val="{{true}}">
+        <img class="lo" src="assets/beam_orange.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:.58s">
+        <img class="lo" src="assets/beam_taupe.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:.9s">
+        <img class="lo" src="assets/beam_yellow.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:1.13s">
+        <img class="lo" src="assets/beam_blue.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:1.38s">
+        <img class="lo" src="assets/beam_green.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:1.77s">
+        <img class="lo" src="assets/beam_pink.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:1.97s">
+        <img class="lo" src="assets/beam_grey.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;animation-delay:2.23s">
+        <svg viewBox="0 0 2091 1980" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible">
+          <path class="wire" d="M2091 1420 H1652 V1187 V1420 H1405 V1240 V1420 H1202 V1327 V1420 H1158 V1042 V1420 H868 V1288 V1420 H650 V1357 V1420 H515 V1082" fill="none" stroke="#ffcf96" stroke-opacity=".18" stroke-width="22" stroke-linejoin="round"/>
+          <path class="wire" d="M2091 1420 H1652 V1187 V1420 H1405 V1240 V1420 H1202 V1327 V1420 H1158 V1042 V1420 H868 V1288 V1420 H650 V1357 V1420 H515 V1082" fill="none" stroke="#ffe2bd" stroke-width="5" stroke-linejoin="round"/>
+          <path class="head" d="M2091 1420 H1652 V1187 V1420 H1405 V1240 V1420 H1202 V1327 V1420 H1158 V1042 V1420 H868 V1288 V1420 H650 V1357 V1420 H515 V1082" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </sc-if>
+      <div style="position:absolute;left:12.434%;top:31.313%;width:75.132%;height:37.374%;z-index:2">
+        <img src="assets/logo_dim.webp" alt="Logo Alex'tricité &amp; Co" style="position:absolute;inset:0;width:100%;height:100%">
+        <sc-if value="{{on}}" hint-placeholder-val="{{true}}">
+          <img class="lo" src="assets/lit_orange.webp" alt="" style="position:absolute;left:77.467%;top:25.541%;width:22.342%;height:51.081%;animation-delay:.58s">
+          <img class="lo" src="assets/lit_taupe.webp" alt="" style="position:absolute;left:63.972%;top:17.568%;width:17.823%;height:66.216%;animation-delay:.9s">
+          <img class="lo" src="assets/lit_yellow.webp" alt="" style="position:absolute;left:46.722%;top:56.622%;width:26.544%;height:38.919%;animation-delay:1.13s">
+          <img class="lo" src="assets/lit_blue.webp" alt="" style="position:absolute;left:44.685%;top:.541%;width:24.952%;height:56.486%;animation-delay:1.38s">
+          <img class="lo" src="assets/lit_green.webp" alt="" style="position:absolute;left:25.907%;top:17.568%;width:25.652%;height:72.703%;animation-delay:1.77s">
+          <img class="lo" src="assets/lit_pink.webp" alt="" style="position:absolute;left:13.558%;top:53.378%;width:22.597%;height:46.216%;animation-delay:1.97s">
+          <img class="lo" src="assets/lit_grey.webp" alt="" style="position:absolute;left:.255%;top:11.622%;width:31.954%;height:50.811%;animation-delay:2.23s">
+        </sc-if>
+      </div>
+    </div>
+    <div class="tex" style="position:absolute;inset:0;z-index:1;opacity:.85;pointer-events:none"></div>
+    <div class="swrap up" style="position:absolute;right:max(5vw,16px);bottom:40px;z-index:3;display:flex;align-items:center;gap:12px;animation-delay:2.6s">
+      <span style="font-size:14px;color:#c9c2b7">{{swLabel}}</span>
+      <button class="sw" onClick="{{toggle}}" aria-pressed="{{on}}" aria-label="Interrupteur de la scène" style="position:relative;width:60px;height:60px;padding:0;border:1px solid #d3cec5;border-radius:9px;background:linear-gradient(145deg,#f7f5f1,#dcd8d0);cursor:pointer;box-shadow:0 10px 22px -10px rgba(0,0,0,.7)">
+        <span style="position:absolute;left:15px;top:11px;width:28px;height:36px;border-radius:4px;border:1px solid #c4bfb6;background:{{rock}}"></span>
+        <span style="position:absolute;left:27px;top:51px;width:5px;height:5px;border-radius:50%;background:{{swLed}};box-shadow:{{swGlow}}"></span>
+      </button>
+    </div>
+  </div>
+
+
+  <div class="torch" aria-hidden="true" style="z-index:1"></div>
+  <div class="spark" aria-hidden="true" style="z-index:4"></div>
+  <div class="htext" style="position:relative;z-index:3;margin-top:auto;padding:24px max(5vw,16px) 64px">
+    <div style="max-width:31rem">
+      <h1 style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(38px,4.3vw,60px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance"><span class="w" style="animation-delay:.3s">Votre</span> <span class="w" style="animation-delay:.42s">électricien</span> <span class="w" style="animation-delay:.54s">à</span> <span class="w" style="animation-delay:.66s">Vouvray</span> <span class="w" style="animation-delay:.78s">depuis</span> <span class="w" style="animation-delay:.9s">2016</span></h1>
+      <p class="up" style="margin:20px 0 0;font-size:18px;color:#d8d2c8;text-wrap:pretty;animation-delay:1.1s">Neuf et rénovation, mise en conformité, éclairage, bornes de recharge, domotique, portails et climatisation. Alexandre Crottès étudie, installe et met en service chaque projet, pour les particuliers comme pour les professionnels.</p>
+      <div class="up" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;animation-delay:1.3s">
+        <a class="btn" href="#contact" style="display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:#e8602d;color:#111;text-decoration:none;font-weight:650;border-radius:3px">Demander un devis</a>
+        <a class="ghost" href="tel:+33658913140" style="display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:1px solid #6b655d;color:#f3efe8;text-decoration:none;font-weight:600;border-radius:3px;white-space:nowrap">Appeler le 06 58 91 31 40</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="En bref" style="background:#171615;color:#f3efe8;border-top:1px solid #2f2c29;padding:34px max(5vw,16px) 40px">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px 32px">
+    <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Plus de 15 ans de métier</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">À son compte à Vouvray depuis 2016</p></div>
+    <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Qualifié IRVE</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">Bornes Hager avec délestage, 12 posées depuis la qualification</p></div>
+    <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Garantie décennale</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">Responsabilité civile et décennale chez Thélem Assurances</p></div>
+    <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Devis gratuit</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">Rapide, après un diagnostic sur place</p></div>
+  </div>
+</section>
+
+<section id="prestations" class="dawn" style="background-color:#f1eee9;padding:clamp(56px,7vw,104px) max(5vw,16px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px 48px;align-items:end;margin-bottom:44px">
+      <h2 class="ttl" style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;text-wrap:balance">Sept circuits, un seul électricien</h2>
+      <p style="margin:0;color:#5d5852;max-width:36rem;text-wrap:pretty">Sept couleurs dans le logo, sept circuits dans le tableau. Choisissez un disjoncteur ou une ligne pour voir ce que comprend chaque prestation.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:40px 56px;align-items:start">
+      <div class="sticky" style="position:sticky;top:24px">
+        <div style="background:#fbfaf8;border:1px solid #d9d4cc;border-radius:12px;padding:20px;box-shadow:0 24px 48px -36px rgba(40,30,20,.55)">
+          <div style="background:#d9d5cd;border-radius:6px;padding:18px 14px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px">
+            <sc-for list="{{services}}" as="s" hint-placeholder-count="7">
+              <div style="padding:0 3px;background:linear-gradient(transparent 58%,#a6a199 58%,#a6a199 70%,transparent 70%)">
+                <button class="mod" onClick="{{s.pick}}" aria-pressed="{{s.selected}}" aria-label="{{s.name}}" style="display:flex;flex-direction:column;width:100%;padding:0;border:1px solid #bdb8af;border-radius:3px;background:#f4f2ee;cursor:pointer;font:inherit;color:#111;transition:transform .15s;box-shadow:0 0 0 3px {{s.ring}}">
+                  <span style="display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 4px;background:{{s.color}};font-size:13px;font-weight:650;font-stretch:75%;line-height:1.1;text-align:center;hyphens:manual;border-bottom:1px solid rgba(0,0,0,.22);border-radius:2px 2px 0 0">{{s.short}}</span>
+                  <span style="position:relative;display:block;height:104px;background:linear-gradient(90deg,#f3f1ec,#e1ded7)">
+                    <span style="position:absolute;left:50%;top:20px;width:24px;height:48px;margin-left:-12px;border-radius:5px;background:#2b2926"></span>
+                    <span style="position:absolute;left:50%;top:{{s.lever}}px;width:18px;height:22px;margin-left:-9px;border-radius:3px;background:linear-gradient(#ffffff,#d9d5cd);transition:top .28s cubic-bezier(.3,1.5,.5,1)"></span>
+                    <span style="position:absolute;left:50%;bottom:13px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:{{s.led}};box-shadow:{{s.glow}}"></span>
+                  </span>
+                </button>
+              </div>
+            </sc-for>
+            <div style="padding:0 3px;background:linear-gradient(transparent 58%,#a6a199 58%,#a6a199 70%,transparent 70%)">
+              <div style="display:flex;flex-direction:column;border:1px dashed #a6a199;border-radius:3px;background:#e9e6e0">
+                <span style="display:flex;align-items:center;justify-content:center;min-height:42px;font-size:13px;font-weight:600;font-stretch:75%;color:#5d5852">Réserve</span>
+                <span style="display:block;height:104px;background:repeating-linear-gradient(#e9e6e0 0 10px,#dcd8d1 10px 12px)"></span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:14px;font-size:13px;color:#5d5852">
+            <span>Tableau de prestations</span><span>Réserve de 20 % prévue, comme l'exige la norme</span>
+          </div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #d9d4cc">
+        <sc-for list="{{services}}" as="s" hint-placeholder-count="7">
+          <div style="border-top:1px solid #d9d4cc;background:{{s.rowBg}}">
+            <button class="row" onClick="{{s.pick}}" aria-expanded="{{s.selected}}" style="display:grid;grid-template-columns:22px minmax(0,1fr) 24px;gap:16px;align-items:start;width:100%;padding:18px 8px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer">
+              <span style="width:22px;height:22px;margin-top:3px;background:{{s.color}}"></span>
+              <span style="display:block"><span style="display:block;font-size:19px;font-weight:650;line-height:1.3">{{s.name}}</span><span style="display:block;margin-top:2px;color:#5d5852;font-size:16px">{{s.line}}</span></span>
+              <span aria-hidden="true" style="font-size:24px;line-height:1;color:#5d5852;text-align:center">{{s.sign}}</span>
+            </button>
+            <sc-if value="{{s.selected}}" hint-placeholder-val="{{false}}">
+              <ul style="margin:0;padding:0 8px 22px 46px;display:grid;gap:8px;font-size:16px">
+                <sc-for list="{{s.details}}" as="d" hint-placeholder-count="3">
+                  <li style="text-wrap:pretty">{{d}}</li>
+                </sc-for>
+              </ul>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lumiere" class="tex" aria-label="Éclairage" onMouseMove="{{torch}}" onMouseLeave="{{torchOff}}" style="position:relative;overflow:hidden;background-color:#171615;color:#f3efe8;padding:clamp(56px,7vw,104px) max(5vw,16px)">
+  <div class="torch" aria-hidden="true"></div><div class="spark" aria-hidden="true" style="z-index:3"></div>
+  <div style="position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:32px 56px;align-items:stretch">
+    <figure class="lit zoom" style="position:relative;margin:0;min-height:520px;border-radius:3px;overflow:hidden;background:#0e0d0c">
+      <img loading="lazy" decoding="async" src="assets/olivier-nuit.webp" alt="Olivier éclairé par un spot encastré au sol, la nuit, dans un jardin" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%">
+      <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:48px 22px 18px;background:linear-gradient(transparent,rgba(10,9,8,.85));font-size:15px;color:#e9e3d9">Jardin équipé en LED : spots encastrés au sol et éclairage des murets</figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <h2 class="ttl" style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;text-wrap:balance">Éclairage intérieur et extérieur</h2>
+      <p style="margin:0;color:#d8d2c8;max-width:34rem;text-wrap:pretty">Allées, jardins, cuisines, plafonds, piscine : Alexandre choisit les luminaires, les implante et les raccorde. Une commande radio ou une télécommande porte-clés suffit ensuite pour tout piloter.</p>
+      <div class="tiles" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto">
+        <figure style="margin:0;display:grid;gap:10px">
+          <div class="lit zoom" style="aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#0e0d0c"><img loading="lazy" decoding="async" src="assets/allee.webp" alt="Allée d'entrée éclairée par des bornes lumineuses, la nuit" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <figcaption style="font-size:14px;color:#c9c2b7;line-height:1.4">Allée éclairée, commande radio et télécommandes</figcaption>
+        </figure>
+        <figure style="margin:0;display:grid;gap:10px">
+          <div class="lit zoom" style="aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#0e0d0c"><img loading="lazy" decoding="async" src="assets/plafonnier.webp" alt="Plafonnier design à deux anneaux lumineux" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block"></div>
+          <figcaption style="font-size:14px;color:#c9c2b7;line-height:1.4">Luminaire réglable à 25, 50 ou 100 % d'un simple appui</figcaption>
+        </figure>
+        <figure style="margin:0;display:grid;gap:10px">
+          <div class="lit zoom" style="aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#0e0d0c"><img loading="lazy" decoding="async" src="assets/cuisine.webp" alt="Cuisine avec éclairage LED sous les meubles et dans une niche" style="width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block"></div>
+          <figcaption style="font-size:14px;color:#c9c2b7;line-height:1.4">Éclairage sous les meubles et dans la niche d'une cuisine</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations" style="padding:clamp(56px,7vw,104px) max(5vw,16px);background:#e8e4dd">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:32px">
+      <h2 class="ttl" style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05">Chantiers récents</h2>
+      <a href="https://www.instagram.com/alextriciteandco/" style="font-weight:600;text-underline-offset:4px">Suivre les chantiers sur Instagram, @alextriciteandco</a>
+    </div>
+
+    <article class="rv zoom" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;overflow:hidden">
+      <div style="position:relative;min-height:480px;overflow:hidden;background:#2a2622">
+        <img loading="lazy" decoding="async" src="assets/chateau.webp" alt="Façade Renaissance d'un château en tuffeau, l'utilitaire Alex'tricité &amp; Co garé devant" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%">
+      </div>
+      <div style="padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:#5d5852"><span style="padding:3px 10px;background:#171615;color:#f3efe8;border-radius:2px;font-weight:600">En cours</span><span>Touraine, novembre 2026, sur plusieurs mois</span></div>
+        <h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:700;text-wrap:balance">Remise en conformité de toute l'installation d'un château</h3>
+        <p style="margin:0;color:#3d3935;text-wrap:pretty">Dans l'ancien, il faut d'abord comprendre comment l'installation a été pensée à l'époque : retrouver les circuits, étudier les possibilités, puis choisir les bonnes solutions. On ne sait jamais tout à fait ce qui attend avant d'ouvrir, et c'est le genre de défi qu'Alexandre préfère.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:600">
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:11px;height:11px;background:#e8602d"></span>Neuf et rénovation</span>
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:11px;height:11px;background:#a5a5aa"></span>Tableau et conformité</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="chips" role="group" aria-label="Filtrer les chantiers" style="display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 20px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+        <button class="chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid {{f.border}};background:{{f.bg}};color:{{f.fg}};font:inherit;font-size:15px;font-weight:600;cursor:pointer">
+          <span style="width:10px;height:10px;border-radius:50%;background:{{f.color}}"></span>{{f.label}}
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px">
+      <sc-for list="{{shown}}" as="p" hint-placeholder-count="6">
+        <article class="rv zoom" style="display:flex;flex-direction:column;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;overflow:hidden">
+          <div style="position:relative;aspect-ratio:1/1;background:#2a2622;overflow:hidden">
+            <sc-if value="{{p.pair}}" hint-placeholder-val="{{false}}">
+              <div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#fbfaf8">
+                <div style="position:relative;overflow:hidden"><img loading="lazy" decoding="async" src="{{p.a}}" alt="{{p.aAlt}}" style="width:100%;height:100%;object-fit:cover;object-position:{{p.aPos}};display:block"><span style="position:absolute;left:10px;bottom:10px;padding:3px 9px;background:rgba(23,22,21,.82);color:#f3efe8;font-size:13px;font-weight:600;border-radius:2px">{{p.aLab}}</span></div>
+                <div style="position:relative;overflow:hidden"><img loading="lazy" decoding="async" src="{{p.b}}" alt="{{p.bAlt}}" style="width:100%;height:100%;object-fit:cover;object-position:{{p.bPos}};display:block"><span style="position:absolute;left:10px;bottom:10px;padding:3px 9px;background:#e8602d;color:#111;font-size:13px;font-weight:650;border-radius:2px">{{p.bLab}}</span></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{p.single}}" hint-placeholder-val="{{true}}">
+              <img loading="lazy" decoding="async" src="{{p.a}}" alt="{{p.aAlt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{p.aPos}}">
+            </sc-if>
+          </div>
+          <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1">
+            <div style="font-size:14px;color:#5d5852">{{p.place}}</div>
+            <h3 style="margin:0;font-size:21px;line-height:1.2;font-weight:700;text-wrap:balance">{{p.title}}</h3>
+            <p style="margin:0;color:#3d3935;font-size:16px;text-wrap:pretty">{{p.text}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:600">
+              <sc-for list="{{p.tags}}" as="t" hint-placeholder-count="2">
+                <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:11px;height:11px;background:{{t.color}}"></span>{{t.label}}</span>
+              </sc-for>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="artisan" style="padding:clamp(56px,7vw,104px) max(5vw,16px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 72px;align-items:center">
+    <div>
+      <h2 class="ttl" style="margin:0 0 24px;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;text-wrap:balance">Alexandre Crottès, artisan électricien</h2>
+      <div style="display:grid;gap:16px;max-width:36rem;text-wrap:pretty">
+        <p style="margin:0">Électricien depuis plus de quinze ans, formé par quatre années d'apprentissage, Alexandre a créé Alex'tricité &amp; Co à Vouvray en octobre 2016. Neuf, rénovation ou dépannage, il intervient pour les particuliers comme pour les professionnels, partout en Indre-et-Loire.</p>
+        <p style="margin:0">Chaque chantier est différent, et il y a toujours quelque chose à apprendre. Sur les projets qui le demandent, Guillaume le rejoint en renfort pour tenir les délais sans rien céder sur la qualité. Vous gardez le même interlocuteur du premier rendez-vous à la mise en service.</p>
+        <p style="margin:0;color:#5d5852">Engagé dans sa commune, il s'est mobilisé pour le Téléthon avec les pompiers de Vouvray, accompagne les jeunes de l'US Loire et Vignes et est partenaire de Tours Métropole Basket.</p>
+      </div>
+    </div>
+    <div class="plate" style="position:relative;box-sizing:border-box;max-width:520px;width:100%;justify-self:center;padding:34px 36px 30px;border-radius:8px;border:1px solid #bdb8af;background:linear-gradient(160deg,#ecebe7,#d6d3cc 55%,#e2e0db);box-shadow:inset 0 1px 0 #fff,0 26px 50px -34px rgba(40,30,20,.6)">
+      <span style="position:absolute;left:12px;top:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span><span style="position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span><span style="position:absolute;left:12px;bottom:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span><span style="position:absolute;right:12px;bottom:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #1a1918;padding-bottom:12px;margin-bottom:6px">
+        <span style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:26px;line-height:1.1">Alex'tricité &amp; Co</span>
+        <span style="font-size:13px;font-weight:600;color:#4a4641">Plaque signalétique</span>
+      </div>
+      <dl style="margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);font-size:15px">
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Artisan</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Alexandre Crottès</dd>
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">En activité depuis</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">octobre 2016</dd>
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Siège</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Vouvray (37210)</dd>
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Secteur</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Indre-et-Loire, particuliers et professionnels</dd>
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Qualification</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">IRVE, bornes de recharge (Qualifelec)</dd>
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Assurance</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">RC pro et décennale, Thélem Assurances</dd>
+        <dt style="padding:10px 18px 10px 0;color:#4a4641">SIRET</dt><dd style="margin:0;padding:10px 0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">822 850 913 00028</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="tex" onMouseMove="{{torch}}" onMouseLeave="{{torchOff}}" style="position:relative;overflow:hidden;background-color:#171615;color:#f3efe8;padding:clamp(56px,7vw,104px) max(5vw,16px)">
+  <div class="torch" aria-hidden="true"></div><div class="spark" aria-hidden="true" style="z-index:3"></div>
+  <div style="position:relative;z-index:1;max-width:1240px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 72px;align-items:start">
+      <div>
+        <h2 class="ttl" style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05">Parlons de votre projet</h2>
+        <p style="margin:18px 0 0;color:#d8d2c8;max-width:32rem">Un devis, un conseil, une mise aux normes : le plus simple est d'appeler ou d'écrire. Le devis est gratuit, après un diagnostic sur place.</p>
+        <a class="glow" href="tel:+33658913140" style="display:inline-block;margin-top:26px;font-family:'Saira Stencil One',Impact,sans-serif;font-size:clamp(34px,4.2vw,54px);line-height:1;text-decoration:none;color:#e8602d;white-space:nowrap">06 58 91 31 40</a>
+        <div style="display:grid;gap:0;margin-top:14px;font-size:17px">
+          <a href="mailto:alextriciteandco@outlook.fr" style="display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;overflow-wrap:anywhere">alextriciteandco@outlook.fr</a>
+          <a href="https://www.instagram.com/alextriciteandco/" style="display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px">Instagram, @alextriciteandco</a>
+          <a href="https://www.facebook.com/alextricite.andco" style="display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px">Facebook, Alex'tricité Andco</a>
+        </div>
+        <div style="margin-top:34px;padding-top:22px;border-top:1px solid #3a3733;max-width:32rem">
+          <div style="font-weight:650">Pour un devis plus rapide, précisez :</div>
+          <ul style="margin:10px 0 0;padding-left:20px;color:#d8d2c8;display:grid;gap:4px">
+            <li>la commune du chantier</li>
+            <li>le type de travaux souhaité</li>
+            <li>si possible, une photo de votre tableau électrique</li>
+          </ul>
+        </div>
+      </div>
+      <form style="background:#211f1d;border:1px solid #3a3733;border-radius:6px;padding:clamp(22px,3vw,36px);display:grid;gap:16px">
+        <div style="font-size:20px;font-weight:700">Demande de devis</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
+          <div style="display:grid;gap:6px"><label for="f-nom" style="font-size:14px;color:#c9c2b7">Nom</label><input id="f-nom" type="text" autocomplete="name" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%"></div>
+          <div style="display:grid;gap:6px"><label for="f-tel" style="font-size:14px;color:#c9c2b7">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
+          <div style="display:grid;gap:6px"><label for="f-ville" style="font-size:14px;color:#c9c2b7">Commune du chantier</label><input id="f-ville" type="text" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%"></div>
+          <div style="display:grid;gap:6px"><label for="f-type" style="font-size:14px;color:#c9c2b7">Prestation</label>
+            <select id="f-type" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%">
+              <option>Rénovation électrique</option><option>Tableau et mise en conformité</option><option>Borne de recharge IRVE</option><option>Domotique et pilotage</option><option>Portail et contrôle d'accès</option><option>Vidéosurveillance</option><option>Climatisation</option><option>Autre demande</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;gap:6px"><label for="f-msg" style="font-size:14px;color:#c9c2b7">Votre projet</label><textarea id="f-msg" rows="4" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;box-sizing:border-box;width:100%;resize:vertical"></textarea></div>
+        <a class="btn" href="mailto:alextriciteandco@outlook.fr?subject=Demande%20de%20devis" style="display:inline-flex;justify-content:center;align-items:center;min-height:52px;background:#e8602d;color:#111;text-decoration:none;font-weight:650;border-radius:3px">Envoyer la demande</a>
+      </form>
+    </div>
+
+    <div style="margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1px solid #3a3733">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:26px">
+        <h3 style="margin:0;font-size:20px;font-weight:700">Secteur d'intervention</h3>
+        <span style="color:#bdb6ab;font-size:16px">Partout en Indre-et-Loire, au départ de Vouvray</span>
+      </div>
+      <ol class="loire" style="font-size:16px">
+        <li><i></i><b></b>Saint-Cyr-sur-Loire</li>
+        <li><i></i><b></b>Tours</li>
+        <li><i></i><b style="background:#e8602d;border-color:#e8602d"></b><strong style="color:#e8602d">Vouvray</strong><span style="display:block;font-size:14px;color:#bdb6ab">siège</span></li>
+        <li><i></i><b></b>Lussault-sur-Loire</li>
+        <li><i></i><b></b>Tout le département</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#121110;color:#bdb6ab;padding:40px max(5vw,16px) 44px;font-size:14px">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px 48px;align-items:start">
+    <div style="display:grid;gap:14px">
+      <img src="assets/logo_nav.webp" alt="Alex'tricité &amp; Co" style="height:52px;width:auto">
+      <span>Électricien à Vouvray depuis 2016</span>
+    </div>
+    <div style="display:grid;gap:4px">
+      <span style="color:#f3efe8;font-weight:600">Mentions légales</span>
+      <span>Alex'tricité &amp; Co, Alexandre Crottès, entrepreneur individuel</span>
+      <span>23 rue du Grand Ormeau, 37210 Vouvray</span>
+      <span>SIRET 822 850 913 00028, TVA FR42822850913, APE 4321A</span>
+      <span>Assurance décennale : Thélem Assurances</span>
+    </div>
+    <div style="display:grid;gap:0">
+      <a href="tel:+33658913140" style="display:inline-flex;align-items:center;min-height:44px;color:#f3efe8;text-decoration:none">06 58 91 31 40</a>
+      <a href="mailto:alextriciteandco@outlook.fr" style="display:inline-flex;align-items:center;min-height:44px;color:#f3efe8;overflow-wrap:anywhere">alextriciteandco@outlook.fr</a>
+      <a href="https://www.facebook.com/alextricite.andco" style="display:inline-flex;align-items:center;min-height:44px;color:#f3efe8">Facebook</a>
+      <a href="https://www.instagram.com/alextriciteandco/" style="display:inline-flex;align-items:center;min-height:44px;color:#f3efe8">Instagram</a>
+      <span>© 2026 Alex'tricité &amp; Co</span>
+    </div>
+  </div>
+</footer>
+<a class="mcall btn" href="tel:+33658913140" style="position:sticky;bottom:0;z-index:50;align-items:center;justify-content:center;gap:10px;min-height:58px;background:#e8602d;color:#111;font-weight:700;text-decoration:none;box-shadow:0 -10px 28px -14px rgba(0,0,0,.6)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler Alexandre, 06 58 91 31 40</a>
+</div>
+</template>
+<script type="text/plain" id="logic">class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { on: true, sel: 'irve', filter: 'tous' };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const on = st.on !== false;
+    const sel = st.sel || 'irve';
+    const filter = st.filter || 'tous';
+    const C = { eclairage: '#ffd23c', renovation: '#e8602d', tableau: '#a5a5aa', irve: '#8cc83c', domo: '#e13c78', securite: '#bea58c', clim: '#3c8cdc' };
+    const list = [
+      { id: 'eclairage', color: C.eclairage, short: 'Éclairage', name: 'Éclairage intérieur et extérieur', line: 'Mettre en valeur une maison, un jardin, un commerce.', details: ['LED dans toute la maison, spots sur rails, luminaires réglables à 25, 50 ou 100 %', 'Allées et jardins éclairés, commande radio et télécommandes porte-clés', 'Rubans LED étanches IP68, jusque dans une piscine intérieure', 'Éclairage de bureaux adapté au travail sur écran'] },
+      { id: 'renovation', color: C.renovation, short: 'Neuf et réno', name: 'Neuf et rénovation', line: 'Installations complètes, de la maison au commerce.', details: ["Installations électriques complètes, maisons et commerces", "Rénovation dans l'ancien : repérage et remplacement des circuits", 'Salles de bain, avec sèche-serviettes Thermor', 'Travaux en site fini, sans dégâts'] },
+      { id: 'tableau', color: C.tableau, short: 'Tableau', name: 'Tableau et mise en conformité', line: 'Un tableau clair, aux normes et rassurant pour la suite.', details: ['Remplacement, déplacement ou centralisation de tableaux', "Monophasé et triphasé, repérage complet de l'installation", 'Mise en conformité selon la norme NF C 15-100', 'Accès aux connexions préservé, par panneaux démontables'] },
+      { id: 'irve', color: C.irve, short: 'Bornes IRVE', name: 'Bornes de recharge IRVE', line: 'La recharge à domicile, posée par un installateur qualifié IRVE.', details: ["Vérification préalable : l'installation doit pouvoir accueillir la borne", 'Bornes Hager avec délestage : la charge s\'adapte à la consommation de la maison', 'Charge en heures creuses, sous-compteur MID, badge RFID', '12 bornes installées depuis la qualification (février 2026)'] },
+      { id: 'domo', color: C.domo, short: 'Domotique', name: 'Domotique et réseau', line: 'Piloter à distance, câbler un bureau proprement.', details: ['Chauffe-eau pilotés depuis le téléphone (passerelle energeasy connect)', 'Commandes radio et télécommandes', 'Réseaux informatiques professionnels, baie Legrand', 'Câbles passés sous goulottes, dans le respect du décor'] },
+      { id: 'securite', color: C.securite, short: 'Sécurité', name: 'Sécurité et accès', line: 'Portails, caméras et badges, chez les particuliers comme dans les établissements.', details: ['Motorisation de portails', 'Caméras de vidéosurveillance', "Contrôle d'accès par badge", "Réalisé notamment pour l'École et Collège Sainte-Thérèse de Vouvray"] },
+      { id: 'clim', color: C.clim, short: 'Clim', name: 'Climatisation', line: 'Nouveau : une installation pensée pour votre logement.', details: ['Étude selon le logement et vos besoins', 'Un intérieur agréable pendant les fortes chaleurs', 'Raccordement électrique et protections dédiées'] }
+    ];
+    const services = list.map((s) => {
+      const x = s.id === sel;
+      return Object.assign({}, s, {
+        selected: x,
+        pick: () => this.setState({ sel: s.id }),
+        sign: x ? '−' : '+',
+        ring: x ? s.color : 'transparent',
+        led: x ? s.color : '#4a4641',
+        glow: x ? '0 0 10px 2px ' + s.color : 'none',
+        rowBg: x ? '#fbfaf8' : 'transparent',
+        lever: x ? 23 : 44
+      });
+    });
+    const T = {
+      eclairage: { label: 'Éclairage', color: C.eclairage },
+      renovation: { label: 'Neuf et rénovation', color: C.renovation },
+      tableau: { label: 'Tableau', color: C.tableau },
+      irve: { label: 'Bornes IRVE', color: C.irve },
+      domo: { label: 'Domotique', color: C.domo },
+      securite: { label: 'Sécurité et accès', color: C.securite }
+    };
+    const projects = [
+      { id: 'lussault', cats: ['irve', 'tableau'], place: 'Lussault-sur-Loire, octobre 2026', title: 'Borne, tableau repris et chauffe-eau connectés', text: 'Borne avec délestage et accès par badge RFID. Le tableau principal a été entièrement repris et remis en conformité, et une passerelle connectée pilote les chauffe-eau depuis le téléphone.', pair: true, a: 'assets/tableau-avant.webp', aAlt: 'Ancien tableau électrique et câbles en désordre', aLab: 'Avant', aPos: '30% 50%', b: 'assets/tableau-apres.webp', bAlt: 'Nouveau tableau électrique Hager propre et repéré', bLab: 'Après', bPos: '45% 50%', tags: ['irve', 'tableau', 'domo'] },
+      { id: 'piscine', cats: ['eclairage'], place: 'Piscine intérieure', title: 'Un ruban LED étanche pour une piscine', text: "Le bandeau d'origine n'était protégé ni de la chaleur ni de l'humidité. Mise en sécurité, puis pose d'un profilé et d'un ruban LED 12 V IP68 : le bassin change complètement d'ambiance.", pair: true, a: 'assets/piscine-avant.webp', aAlt: 'Piscine intérieure avant les travaux', aLab: 'Avant', aPos: '40% 50%', b: 'assets/piscine-apres.webp', bAlt: 'Piscine intérieure éclairée par un ruban LED bleu', bLab: 'Après', bPos: '55% 50%', tags: ['eclairage'] },
+      { id: 'jardin', cats: ['eclairage'], place: 'Maison et jardin', title: 'Toute une maison passée en LED', text: "L'intérieur entièrement équipé en LED, puis plusieurs sources lumineuses extérieures pour dessiner le jardin à la tombée de la nuit.", pair: false, a: 'assets/jardin.webp', aAlt: 'Jardin avec olivier et murets éclairés au crépuscule', aPos: '62% 50%', tags: ['eclairage'] },
+      { id: 'therese', cats: ['securite'], place: 'Vouvray', title: 'École et Collège Sainte-Thérèse', text: 'Un nouveau portail motorisé et deux caméras de vidéosurveillance pour faciliter les accès et renforcer la sécurité, des plus petits aux plus grands.', pair: false, a: 'assets/portail_fix.webp', aAlt: 'Portail coulissant motorisé de l\'école Sainte-Thérèse', aPos: '14% 50%', tags: ['securite'] },
+      { id: 'excellence', cats: ['renovation'], place: 'Saint-Cyr-sur-Loire', title: "L'Excellence, bar à thé et café", text: "Réalisation de l'installation électrique de ce bar à thé et café, qu'Alexandre recommande volontiers pour une pause.", pair: false, a: 'assets/excellence.webp', aAlt: "Intérieur du bar à thé L'Excellence, étagères et tables", aPos: '50% 60%', tags: ['renovation'] },
+      { id: 'sdb', cats: ['renovation'], place: 'Salle de bain', title: 'Une salle de bain rénovée de A à Z', text: 'Rénovation complète, avec l\'installation d\'un sèche-serviettes Thermor noir face à la baignoire îlot.', pair: false, a: 'assets/sdb.webp', aAlt: 'Salle de bain avec baignoire îlot et sèche-serviettes noir', aPos: '50% 60%', tags: ['renovation'] }
+    ];
+    const fdefs = [{ id: 'tous', label: 'Tous', color: '#171615' }, { id: 'eclairage', label: 'Éclairage', color: C.eclairage }, { id: 'renovation', label: 'Neuf et rénovation', color: C.renovation }, { id: 'tableau', label: 'Tableaux', color: C.tableau }, { id: 'irve', label: 'Bornes', color: C.irve }, { id: 'securite', label: 'Sécurité', color: C.securite }];
+    const filters = fdefs.map((f) => {
+      const x = f.id === filter;
+      return Object.assign({}, f, { on: x, pick: () => this.setState({ filter: f.id }), bg: x ? '#171615' : '#fbfaf8', fg: x ? '#f3efe8' : '#1a1918', border: x ? '#171615' : '#cfc9c0' });
+    });
+    const shown = projects.filter((p) => filter === 'tous' || p.cats.indexOf(filter) >= 0).map((p) => Object.assign({}, p, { single: !p.pair, tags: p.tags.map((k) => T[k]) }));
+    return {
+      on: on,
+      services: services,
+      filters: filters,
+      shown: shown,
+      toggle: () => this.setState({ on: !on }),
+      torch: (e) => { const el = e.currentTarget; const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+      torchOff: (e) => { e.currentTarget.style.setProperty('--mx', '-9999px'); e.currentTarget.style.setProperty('--my', '-9999px'); },
+      swLabel: on ? 'Éteindre la lumière' : 'Rallumer la lumière',
+      rock: on ? 'linear-gradient(#ffffff,#d6d2ca)' : 'linear-gradient(#d6d2ca,#ffffff)',
+      swLed: on ? '#bdb8af' : '#e8602d',
+      swGlow: on ? 'none' : '0 0 8px 2px rgba(232,96,45,.8)'
+    };
+  }
+}
+</script>
+<script>(function () {
+  var tpl = document.getElementById('tpl').content;
+  var code = document.getElementById('logic').textContent;
+  var pending = false, inst;
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) { this.state = Object.assign({}, this.state, typeof p === 'function' ? p(this.state) : p); schedule(); };
+  DCLogic.prototype.forceUpdate = function () { schedule(); };
+  var Component = new Function('DCLogic', code + '\nreturn Component;')(DCLogic);
+  inst = new Component({});
+  var mount = document.getElementById('app');
+  var WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/, HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function get(scope, path) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return +path;
+    var v = scope, ks = path.split('.');
+    for (var i = 0; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function interp(str, scope) { return str.replace(HOLE, function (m, p) { var v = get(scope, p); return v == null ? '' : String(v); }); }
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(interp(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = (node.getAttribute('list') || '').match(WHOLE), list = (m && get(scope, m[1])) || [], as = node.getAttribute('as') || 'item';
+      list.forEach(function (it, i) { var sc = Object.create(scope); sc[as] = it; sc.$index = i; node.childNodes.forEach(function (c) { build(c, sc, out); }); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = (node.getAttribute('value') || '').match(WHOLE);
+      if (mv && get(scope, mv[1])) node.childNodes.forEach(function (c) { build(c, scope, out); });
+      return;
+    }
+    var el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
+    el.__h = {};
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i], w = a.value.match(WHOLE);
+      if (/^on[a-z]+$/.test(a.name) && w) { var fn = get(scope, w[1]); if (typeof fn === 'function') el.__h[a.name.slice(2)] = fn; continue; }
+      if (w) {
+        var v = get(scope, w[1]);
+        if (v === false && !/^aria-/.test(a.name)) continue;
+        if (v == null) continue;
+        el.setAttribute(a.name, String(v));
+      } else if (a.value.indexOf('{{') >= 0) el.setAttribute(a.name, interp(a.value, scope));
+      else el.setAttribute(a.name, a.value);
+    }
+    var kids = [];
+    node.childNodes.forEach(function (c) { build(c, scope, kids); });
+    kids.forEach(function (k) { el.appendChild(k); });
+    out.push(el);
+  }
+  function bind(el) {
+    if (el.nodeType !== 1) return;
+    if (!el.__bound) el.__bound = {};
+    Object.keys(el.__h || {}).forEach(function (t) {
+      if (!el.__bound[t]) { el.__bound[t] = true; el.addEventListener(t, function (e) { var f = el.__h[t]; if (f) f(e); }); }
+    });
+    for (var c = el.firstChild; c; c = c.nextSibling) bind(c);
+  }
+  function same(a, b) { return a.nodeType === b.nodeType && (a.nodeType !== 1 || a.localName === b.localName); }
+  function update(o, n) {
+    if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+    var i, names = {};
+    for (i = 0; i < n.attributes.length; i++) { var a = n.attributes[i]; names[a.name] = 1; if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); }
+    for (i = o.attributes.length - 1; i >= 0; i--) { if (!names[o.attributes[i].name]) o.removeAttribute(o.attributes[i].name); }
+    o.__h = n.__h;
+    patch(o, Array.prototype.slice.call(n.childNodes));
+  }
+  function patch(parent, nodes) {
+    var old = Array.prototype.slice.call(parent.childNodes);
+    nodes.forEach(function (n, i) {
+      var o = old[i];
+      if (o && same(o, n)) update(o, n);
+      else if (o) parent.replaceChild(n, o);
+      else parent.appendChild(n);
+    });
+    for (var j = nodes.length; j < old.length; j++) parent.removeChild(old[j]);
+  }
+  function render() {
+    var vals = inst.renderVals(), out = [];
+    tpl.childNodes.forEach(function (c) { build(c, vals, out); });
+    patch(mount, out);
+    bind(mount);
+  }
+  function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; render(); }); }
+  render();
+  if (inst.componentDidMount) inst.componentDidMount();
+})();
+</script>
+</body>
+</html>
