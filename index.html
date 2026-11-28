@@ -274,13 +274,13 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
         <sc-for list="{{avisItems}}" as="r" hint-placeholder-count="12">
           <figure class="{{r.dupCls}}" aria-hidden="{{r.dup}}" style="flex:0 0 min(300px,78vw);box-sizing:border-box;margin:0 20px 0 0;padding:24px 24px 22px;background:#fbfaf8;border:1px solid #d9d4cc;border-radius:3px;display:flex;flex-direction:column;gap:14px">
             <div aria-label="5 sur 5" style="color:#e8602d;font-size:18px;letter-spacing:3px">★★★★★</div>
-            <blockquote style="margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance">« {{r.t}} »</blockquote>
+            <blockquote style="margin:0;font-size:17px;line-height:1.45;font-weight:500;text-wrap:pretty">« {{r.t}} »</blockquote>
             <figcaption style="margin-top:auto;font-size:14px;color:#5d5852">Client, {{r.d}}</figcaption>
           </figure>
         </sc-for>
       </div>
     </div>
-    <p style="margin:24px 0 0;font-size:15px;color:#5d5852">Extraits d'avis publiés par des clients sur <a href="https://www.pagesjaunes.fr/pros/57385075" target="_blank" rel="noopener" style="color:#171615;font-weight:600;display:inline-block;min-height:44px;line-height:44px">la fiche Pages Jaunes d'Alex'tricité &amp;Co</a>, note relevée le {{avisDate}}.</p>
+    <p style="margin:24px 0 0;font-size:15px;color:#5d5852">Extraits des {{avisPos}} avis positifs publiés par des clients sur <a href="https://www.pagesjaunes.fr/pros/57385075" target="_blank" rel="noopener" style="color:#171615;font-weight:600;display:inline-block;min-height:44px;line-height:44px">la fiche Pages Jaunes d'Alex'tricité &amp;Co</a>, note moyenne de l'ensemble des avis relevée le {{avisDate}}.</p>
   </div>
 </section>
 
@@ -400,14 +400,8 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
     super(...args);
     this.state = { on: true, sel: 'irve', filter: 'tous', avis: {
       note: '4,7', count: 28, date: '28 novembre 2026',
-      items: [
-        { t: 'À appeler sans hésiter', d: 'août 2026' }, { t: 'Travail extrêmement sérieux et impeccable', d: 'juin 2026' },
-        { t: "C'est un électricien qualifié", d: 'juin 2026' }, { t: 'Travail propre et de qualité, délais respectés', d: 'mars 2026' },
-        { t: 'Très bon artisan de qualité et de confiance', d: 'mars 2026' }, { t: 'Je recommande sans hésitation', d: 'février 2026' },
-        { t: 'Très efficace, et sympathique', d: 'novembre 2023' }, { t: 'Fiable, minutieux et travaille très proprement', d: 'octobre 2023' },
-        { t: 'Travail sérieux et soigné', d: 'mai 2023' }, { t: 'Rien à redire !', d: 'avril 2023' },
-        { t: 'Un artisan en qui on peut faire entièrement confiance', d: 'février 2022' }, { t: 'Rapide et efficace', d: 'août 2021' }
-      ] } };
+      items: [{"t": "À appeler sans hésiter", "d": "août 2026"}, {"t": "Merci pour votre intervention en urgence. Travail extrêmement sérieux et impeccable.", "d": "juin 2026"}, {"t": "… Mr Crottés est intervenu et tout fonctionne bien, c'est un électricien qualifié.", "d": "juin 2026"}, {"t": "Je recommande Alex les yeux fermés. Travail propre et de qualité, délais respectés, des conseils avisés, un résultat parfait…", "d": "mars 2026"}, {"t": "Très bon artisan de qualité et de confiance. Je recommande.", "d": "mars 2026"}, {"t": "Très bien et consciencieux", "d": "mars 2026"}, {"t": "Je remercie Alex'tricité, pour la qualité de son travail et son efficacité. Je recommande sans hésitation.", "d": "février 2026"}, {"t": "Nous sommes ravis de ces interventions, les délais sont respectés, il nous a donné de très bons conseils et il travaille proprement.", "d": "décembre 2023"}, {"t": "Alex est fiable, respectueux du délai annoncé, organisé, très efficace, et sympathique.", "d": "novembre 2023"}, {"t": "Travail fait avec sérieux, respect de ses engagements, propreté, minutieux, à l'écoute, donne des conseils.", "d": "novembre 2023"}, {"t": "… Il est fiable, minutieux et travaille très proprement. Il respecte les délais qu'il communique.", "d": "octobre 2023"}, {"t": "Réfection totale de l'électricité de ma maison datant du 19e siècle. Travail très professionnel : installation, rapidité, initiatives, propreté, respect de ses engagements.", "d": "septembre 2023"}, {"t": "Travail sérieux et soigné, dans les délais, assorti de conseils.", "d": "mai 2023"}, {"t": "Sérieux, fiable, travail de qualité, respect des engagements, explications claires, lieux laissés propres. Rien à redire !", "d": "avril 2023"}, {"t": "Je recommande vivement cet artisan, compétent, de bons conseils et sympathique de surcroît.", "d": "juin 2022"}, {"t": "… Le travail très sérieux, propre avec respect des délais. Je vous recommande vivement cet électricien.", "d": "mars 2022"}, {"t": "Très professionnel, respectueux du devis, conseils avisés, artisan en qui on peut faire entièrement confiance.", "d": "février 2022"}, {"t": "Rapide et efficace. Respectueux du devis et du délai. Propose des solutions moins onéreuses.", "d": "août 2021"}, {"t": "Travail sérieux et appliqué. … Nous sommes très satisfaits du résultat. Nous recommandons ce professionnel.", "d": "mars 2021"}, {"t": "Très bon artisan. Donne de bons conseils et travail impeccable. Nous recommandons fortement.", "d": "février 2021"}, {"t": "Sérieux, rigoureux, disponible. Bravo et merci.", "d": "janvier 2021"}, {"t": "Super artisan, travail soigné et appliqué. Conseil précieux pour l'aménagement de nos combles.", "d": "janvier 2021"}, {"t": "Grand professionnel. Travail soigné, ponctuel et rigoureux. Conseille et accompagne ses clients.", "d": "octobre 2020"}, {"t": "Travail parfait correspondant au cahier des charges. Devis et délais respectés. … Haut niveau de compétence.", "d": "octobre 2020"}, {"t": "Personne très professionnelle, travail minutieux et de bons conseils.", "d": "octobre 2020"}, {"t": "Électricien de bons conseils, les devis sont rapides contrairement à d'autres. Le travail est rapide et de qualité.", "d": "février 2018"}]
+    } };
     try {
       fetch('avis.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
         if (j && j.items && j.items.length && j.note) this.setState({ avis: j });
@@ -467,7 +461,7 @@ body{margin:0;background:#f1eee9}html{scroll-behavior:smooth}a{color:inherit}a:h
     const av = st.avis;
     const avisItems = av.items.map((x) => Object.assign({}, x, { dup: 'false', dupCls: '' })).concat(av.items.map((x) => Object.assign({}, x, { dup: 'true', dupCls: ' mqdup' })));
     return {
-      avisNote: av.note, avisCount: av.count, avisDate: av.date, avisItems: avisItems, avisDur: (av.items.length * 6) + 's',
+      avisNote: av.note, avisCount: av.count, avisPos: av.items.length, avisDate: av.date, avisItems: avisItems, avisDur: (av.items.length * 5) + 's',
       on: on,
       services: services,
       filters: filters,
