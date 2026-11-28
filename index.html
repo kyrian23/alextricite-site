@@ -35,6 +35,16 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
 @media (max-width:600px){*{-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}.btn,.ghost,.chips button,.mcall,.sw{transition:transform .15s ease,filter .15s ease}.btn:active,.ghost:active,.chips button:active,.mcall:active,.sw:active{transform:scale(.97);filter:brightness(.94)}.mq:active .mqt{animation-play-state:paused}.mcall{padding-bottom:env(safe-area-inset-bottom);min-height:calc(58px + env(safe-area-inset-bottom))!important}
 .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;left:0;right:0;z-index:60;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:rgba(23,22,21,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-110%)}.mbar a{color:#f3efe8;text-decoration:none;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 @supports (animation-timeline:scroll()){.mbar{animation:mbar linear both;animation-timeline:scroll(root);animation-range:420px 560px}@keyframes mbar{to{transform:none}}}}
+
+.mck{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.mlab,.mlg::after{display:none}
+@media (max-width:600px){
+.brief{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-inline:-16px!important;padding:2px 16px 6px;scrollbar-width:none;scroll-padding-inline:16px;max-width:none!important}.brief::-webkit-scrollbar{display:none}.brief>*{flex:0 0 74vw;scroll-snap-align:start;box-sizing:border-box;padding:16px 18px;border:1px solid #34312d;border-radius:4px;background:#1d1c1a}
+.svoff{display:none!important}.svrow:not(.svoff){border-bottom:1px solid #d9d4cc}
+.clampx{max-height:7.6em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}.clampx.plt{max-height:128px}.mck:checked+.clampx{max-height:none;-webkit-mask-image:none;mask-image:none}
+.mlab{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:650;color:#171615;border-bottom:2px solid #e8602d;cursor:pointer;width:max-content}.mlab::after{content:"Lire la suite"}.mlab.l2::after{content:"Voir toute la fiche"}.mck:checked+.clampx+.mlab::after{content:"Réduire"}
+.tips{display:none}
+.loire{flex-direction:row!important;flex-wrap:wrap;gap:8px!important}.loire li{padding:8px 14px!important;border:1px solid #3a3733;border-radius:999px;font-size:15px}.loire li i,.loire li b{display:none!important}.loire li span{display:none!important}
+.mlg{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer}.mlg::after{display:inline;content:"+";font-size:22px;color:#e8602d}.mck:checked+.mlg::after{content:"−"}.legbox{display:none!important}.mck:checked~.legbox{display:grid!important}}
 </style>
 
 </head>
@@ -106,7 +116,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
   <div class="htext" style="position:relative;z-index:3;margin-top:auto;padding:24px max(5vw,16px) 64px">
     <div class="hin" style="max-width:31rem">
       <h1 style="margin:0;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(38px,4.3vw,60px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance"><span class="w" style="animation-delay:.3s">Votre</span> <span class="w" style="animation-delay:.42s">électricien</span> <span class="w" style="animation-delay:.54s">à</span> <span class="w" style="animation-delay:.66s">Vouvray</span> <span class="w" style="animation-delay:.78s">depuis</span> <span class="w" style="animation-delay:.9s">2016</span></h1>
-      <p class="up hp" style="margin:20px 0 0;font-size:18px;color:#d8d2c8;text-wrap:pretty;animation-delay:1.1s">Neuf et rénovation, mise en conformité, éclairage, bornes de recharge, domotique, portails et climatisation. Alex Crottès étudie, installe et met en service chaque projet, pour les particuliers comme pour les professionnels.</p>
+      <p class="up hp" style="margin:20px 0 0;font-size:18px;color:#d8d2c8;text-wrap:pretty;animation-delay:1.1s">Neuf et rénovation, mise en conformité, éclairage, bornes de recharge, domotique, portails et climatisation. Alex étudie, installe et met en service chaque projet, pour les particuliers comme pour les professionnels.</p>
       <div class="up hbtns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;animation-delay:1.3s">
         <a class="btn" href="#contact" style="display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:#e8602d;color:#111;text-decoration:none;font-weight:650;border-radius:3px">Demander un devis</a>
         <a class="ghost" href="tel:+33658913140" style="display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:1px solid #6b655d;color:#f3efe8;text-decoration:none;font-weight:600;border-radius:3px;white-space:nowrap">Appeler le 06 58 91 31 40</a>
@@ -116,7 +126,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
 </section>
 
 <section aria-label="En bref" style="background:#171615;color:#f3efe8;border-top:1px solid #2f2c29;padding:34px max(5vw,16px) 40px">
-  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px 32px">
+  <div class="brief" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px 32px">
     <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Plus de 15 ans de métier</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">À son compte à Vouvray depuis 2016</p></div>
     <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Qualifié IRVE</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">Bornes Hager avec délestage, 12 posées depuis la qualification</p></div>
     <div class="rv"><div style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:24px;line-height:1.1">Garantie décennale</div><p style="margin:8px 0 0;font-size:15px;color:#bdb6ab">Responsabilité civile et décennale chez Thélem Assurances</p></div>
@@ -160,7 +170,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
       </div>
       <div style="border-bottom:1px solid #d9d4cc">
         <sc-for list="{{services}}" as="s" hint-placeholder-count="7">
-          <div style="border-top:1px solid #d9d4cc;background:{{s.rowBg}}">
+          <div class="svrow {{s.rowCls}}" style="border-top:1px solid #d9d4cc;background:{{s.rowBg}}">
             <button class="row" onClick="{{s.pick}}" aria-expanded="{{s.selected}}" style="display:grid;grid-template-columns:22px minmax(0,1fr) 24px;gap:16px;align-items:start;width:100%;padding:18px 8px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer">
               <span style="width:22px;height:22px;margin-top:3px;background:{{s.color}}"></span>
               <span style="display:block"><span style="display:block;font-size:19px;font-weight:650;line-height:1.3">{{s.name}}</span><span style="display:block;margin-top:2px;color:#5d5852;font-size:16px">{{s.line}}</span></span>
@@ -296,12 +306,12 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
 <section id="artisan" style="padding:clamp(56px,7vw,104px) max(5vw,16px)">
   <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 72px;align-items:center">
     <div>
-      <h2 class="ttl" style="margin:0 0 24px;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;text-wrap:balance">Alex Crottès, artisan électricien</h2>
-      <div style="display:grid;gap:16px;max-width:36rem;text-wrap:pretty">
+      <h2 class="ttl" style="margin:0 0 24px;font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;text-wrap:balance">Alex, artisan électricien</h2>
+      <input type="checkbox" id="mr-art" class="mck" aria-label="Lire la suite"><div class="clampx" style="display:grid;gap:16px;max-width:36rem;text-wrap:pretty">
         <p style="margin:0">Électricien depuis plus de quinze ans, formé par quatre années d'apprentissage, Alex a créé Alex'tricité &amp; Co à Vouvray en octobre 2016. Neuf, rénovation ou dépannage, il intervient pour les particuliers comme pour les professionnels, partout en Indre-et-Loire.</p>
         <p style="margin:0">Chaque chantier est différent, et il y a toujours quelque chose à apprendre. Sur les projets qui le demandent, Guillaume le rejoint en renfort pour tenir les délais sans rien céder sur la qualité. Vous gardez le même interlocuteur du premier rendez-vous à la mise en service.</p>
         <p style="margin:0;color:#5d5852">Engagé dans sa commune, il s'est mobilisé pour le Téléthon avec les pompiers de Vouvray, accompagne les jeunes de l'US Loire et Vignes et est partenaire de Tours Métropole Basket.</p>
-      </div>
+      </div><label class="mlab" for="mr-art"></label>
     </div>
     <div class="plate" style="position:relative;box-sizing:border-box;max-width:520px;width:100%;justify-self:center;padding:34px 36px 30px;border-radius:8px;border:1px solid #bdb8af;background:linear-gradient(160deg,#ecebe7,#d6d3cc 55%,#e2e0db);box-shadow:inset 0 1px 0 #fff,0 26px 50px -34px rgba(40,30,20,.6)">
       <span style="position:absolute;left:12px;top:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span><span style="position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span><span style="position:absolute;left:12px;bottom:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span><span style="position:absolute;right:12px;bottom:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c978e)"></span>
@@ -309,15 +319,15 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
         <span style="font-family:'Saira Stencil One',Impact,sans-serif;font-size:26px;line-height:1.1">Alex'tricité &amp; Co</span>
         <span style="font-size:13px;font-weight:600;color:#4a4641">Plaque signalétique</span>
       </div>
-      <dl style="margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);font-size:15px">
-        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Artisan</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Alex Crottès</dd>
+      <input type="checkbox" id="mr-plate" class="mck" aria-label="Voir toute la fiche"><dl class="clampx plt" style="margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);font-size:15px">
+        <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Artisan</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Alex</dd>
         <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">En activité depuis</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">octobre 2016</dd>
         <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Siège</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Vouvray (37210)</dd>
         <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Secteur</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">Indre-et-Loire, particuliers et professionnels</dd>
         <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Qualification</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">IRVE, bornes de recharge (Qualifelec)</dd>
         <dt style="padding:10px 18px 10px 0;border-bottom:1px solid #bdb8af;color:#4a4641">Assurance</dt><dd style="margin:0;padding:10px 0;border-bottom:1px solid #bdb8af;font-weight:600">RC pro et décennale, Thélem Assurances</dd>
         <dt style="padding:10px 18px 10px 0;color:#4a4641">SIRET</dt><dd style="margin:0;padding:10px 0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">822 850 913 00028</dd>
-      </dl>
+      </dl><label class="mlab l2" for="mr-plate"></label>
     </div>
   </div>
 </section>
@@ -335,7 +345,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
           <a href="https://www.instagram.com/alextriciteandco/" style="display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px">Instagram, @alextriciteandco</a>
           <a href="https://www.facebook.com/alextricite.andco" style="display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px">Facebook, Alex'tricité Andco</a>
         </div>
-        <div style="margin-top:34px;padding-top:22px;border-top:1px solid #3a3733;max-width:32rem">
+        <div class="tips" style="margin-top:34px;padding-top:22px;border-top:1px solid #3a3733;max-width:32rem">
           <div style="font-weight:650">Pour un devis plus rapide, précisez :</div>
           <ul style="margin:10px 0 0;padding-left:20px;color:#d8d2c8;display:grid;gap:4px">
             <li>la commune du chantier</li>
@@ -358,7 +368,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
             </select>
           </div>
         </div>
-        <div style="display:grid;gap:6px"><label for="f-msg" style="font-size:14px;color:#c9c2b7">Votre projet</label><textarea id="f-msg" rows="4" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;box-sizing:border-box;width:100%;resize:vertical"></textarea></div>
+        <div style="display:grid;gap:6px"><label for="f-msg" style="font-size:14px;color:#c9c2b7">Votre projet</label><textarea id="f-msg" rows="4" placeholder="Commune, type de travaux, photo du tableau si possible" style="font:inherit;font-size:16px;color:#f3efe8;background:#171615;border:1px solid #4a4640;border-radius:4px;padding:12px 14px;box-sizing:border-box;width:100%;resize:vertical"></textarea></div>
         <a class="btn" href="mailto:alextriciteandco@outlook.fr?subject=Demande%20de%20devis" style="display:inline-flex;justify-content:center;align-items:center;min-height:52px;background:#e8602d;color:#111;text-decoration:none;font-weight:650;border-radius:3px">Envoyer la demande</a>
       </form>
     </div>
@@ -386,12 +396,12 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
       <span>Électricien à Vouvray depuis 2016</span>
     </div>
     <div style="display:grid;gap:4px">
-      <span style="color:#f3efe8;font-weight:600">Mentions légales</span>
+      <input type="checkbox" id="mr-leg" class="mck" aria-label="Mentions légales"><label class="mlg" for="mr-leg" style="color:#f3efe8;font-weight:600">Mentions légales</label><div class="legbox" style="display:grid;gap:4px">
       <span>Alex'tricité &amp; Co, Alexandre Crottès, entrepreneur individuel</span>
       <span>23 rue du Grand Ormeau, 37210 Vouvray</span>
       <span>SIRET 822 850 913 00028, TVA FR42822850913, APE 4321A</span>
       <span>Assurance décennale : Thélem Assurances</span>
-    </div>
+    </div></div>
     <div style="display:grid;gap:0">
       <a href="tel:+33658913140" style="display:inline-flex;align-items:center;min-height:44px;color:#f3efe8;text-decoration:none">06 58 91 31 40</a>
       <a href="mailto:alextriciteandco@outlook.fr" style="display:inline-flex;align-items:center;min-height:44px;color:#f3efe8;overflow-wrap:anywhere">alextriciteandco@outlook.fr</a>
@@ -409,7 +419,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
     super(...args);
     this.state = { on: true, sel: 'irve', filter: 'tous', avis: {
       note: '4,7', count: 28, date: '28 novembre 2026',
-      items: [{"t": "À appeler sans hésiter", "d": "août 2026"}, {"t": "Merci pour votre intervention en urgence. Travail extrêmement sérieux et impeccable.", "d": "juin 2026"}, {"t": "… Mr Crottés est intervenu et tout fonctionne bien, c'est un électricien qualifié.", "d": "juin 2026"}, {"t": "Je recommande Alex les yeux fermés. Travail propre et de qualité, délais respectés, des conseils avisés, un résultat parfait…", "d": "mars 2026"}, {"t": "Très bon artisan de qualité et de confiance. Je recommande.", "d": "mars 2026"}, {"t": "Très bien et consciencieux", "d": "mars 2026"}, {"t": "Je remercie Alex'tricité, pour la qualité de son travail et son efficacité. Je recommande sans hésitation.", "d": "février 2026"}, {"t": "Nous sommes ravis de ces interventions, les délais sont respectés, il nous a donné de très bons conseils et il travaille proprement.", "d": "décembre 2023"}, {"t": "Alex est fiable, respectueux du délai annoncé, organisé, très efficace, et sympathique.", "d": "novembre 2023"}, {"t": "Travail fait avec sérieux, respect de ses engagements, propreté, minutieux, à l'écoute, donne des conseils.", "d": "novembre 2023"}, {"t": "… Il est fiable, minutieux et travaille très proprement. Il respecte les délais qu'il communique.", "d": "octobre 2023"}, {"t": "Réfection totale de l'électricité de ma maison datant du 19e siècle. Travail très professionnel : installation, rapidité, initiatives, propreté, respect de ses engagements.", "d": "septembre 2023"}, {"t": "Travail sérieux et soigné, dans les délais, assorti de conseils.", "d": "mai 2023"}, {"t": "Sérieux, fiable, travail de qualité, respect des engagements, explications claires, lieux laissés propres. Rien à redire !", "d": "avril 2023"}, {"t": "Je recommande vivement cet artisan, compétent, de bons conseils et sympathique de surcroît.", "d": "juin 2022"}, {"t": "… Le travail très sérieux, propre avec respect des délais. Je vous recommande vivement cet électricien.", "d": "mars 2022"}, {"t": "Très professionnel, respectueux du devis, conseils avisés, artisan en qui on peut faire entièrement confiance.", "d": "février 2022"}, {"t": "Rapide et efficace. Respectueux du devis et du délai. Propose des solutions moins onéreuses.", "d": "août 2021"}, {"t": "Travail sérieux et appliqué. … Nous sommes très satisfaits du résultat. Nous recommandons ce professionnel.", "d": "mars 2021"}, {"t": "Très bon artisan. Donne de bons conseils et travail impeccable. Nous recommandons fortement.", "d": "février 2021"}, {"t": "Sérieux, rigoureux, disponible. Bravo et merci.", "d": "janvier 2021"}, {"t": "Super artisan, travail soigné et appliqué. Conseil précieux pour l'aménagement de nos combles.", "d": "janvier 2021"}, {"t": "Grand professionnel. Travail soigné, ponctuel et rigoureux. Conseille et accompagne ses clients.", "d": "octobre 2020"}, {"t": "Travail parfait correspondant au cahier des charges. Devis et délais respectés. … Haut niveau de compétence.", "d": "octobre 2020"}, {"t": "Personne très professionnelle, travail minutieux et de bons conseils.", "d": "octobre 2020"}, {"t": "Électricien de bons conseils, les devis sont rapides contrairement à d'autres. Le travail est rapide et de qualité.", "d": "février 2018"}]
+      items: [{"t": "À appeler sans hésiter", "d": "août 2026"}, {"t": "Merci pour votre intervention en urgence. Travail extrêmement sérieux et impeccable.", "d": "juin 2026"}, {"t": "… tout fonctionne bien, C'est un électricien qualifié.", "d": "juin 2026"}, {"t": "Je recommande Alex les yeux fermés. Travail propre et de qualité, délais respectés, des conseils avisés, un résultat parfait…", "d": "mars 2026"}, {"t": "Très bon artisan de qualité et de confiance. Je recommande.", "d": "mars 2026"}, {"t": "Très bien et consciencieux", "d": "mars 2026"}, {"t": "Je remercie Alex'tricité, pour la qualité de son travail et son efficacité. Je recommande sans hésitation.", "d": "février 2026"}, {"t": "Nous sommes ravis de ces interventions, les délais sont respectés, il nous a donné de très bons conseils et il travaille proprement.", "d": "décembre 2023"}, {"t": "Alex est fiable, respectueux du délai annoncé, organisé, très efficace, et sympathique.", "d": "novembre 2023"}, {"t": "Travail fait avec sérieux, respect de ses engagements, propreté, minutieux, à l'écoute, donne des conseils.", "d": "novembre 2023"}, {"t": "… Il est fiable, minutieux et travaille très proprement. Il respecte les délais qu'il communique.", "d": "octobre 2023"}, {"t": "Réfection totale de l'électricité de ma maison datant du 19e siècle. Travail très professionnel : installation, rapidité, initiatives, propreté, respect de ses engagements.", "d": "septembre 2023"}, {"t": "Travail sérieux et soigné, dans les délais, assorti de conseils.", "d": "mai 2023"}, {"t": "Sérieux, fiable, travail de qualité, respect des engagements, explications claires, lieux laissés propres. Rien à redire !", "d": "avril 2023"}, {"t": "Je recommande vivement cet artisan, compétent, de bons conseils et sympathique de surcroît.", "d": "juin 2022"}, {"t": "… Le travail très sérieux, propre avec respect des délais. Je vous recommande vivement cet électricien.", "d": "mars 2022"}, {"t": "Très professionnel, respectueux du devis, conseils avisés, artisan en qui on peut faire entièrement confiance.", "d": "février 2022"}, {"t": "Rapide et efficace. Respectueux du devis et du délai. Propose des solutions moins onéreuses.", "d": "août 2021"}, {"t": "Travail sérieux et appliqué. … Nous sommes très satisfaits du résultat. Nous recommandons ce professionnel.", "d": "mars 2021"}, {"t": "Très bon artisan. Donne de bons conseils et travail impeccable. Nous recommandons fortement.", "d": "février 2021"}, {"t": "Sérieux, rigoureux, disponible. Bravo et merci.", "d": "janvier 2021"}, {"t": "Super artisan, travail soigné et appliqué. Conseil précieux pour l'aménagement de nos combles.", "d": "janvier 2021"}, {"t": "Grand professionnel. Travail soigné, ponctuel et rigoureux. Conseille et accompagne ses clients.", "d": "octobre 2020"}, {"t": "Travail parfait correspondant au cahier des charges. Devis et délais respectés. … Haut niveau de compétence.", "d": "octobre 2020"}, {"t": "Personne très professionnelle, travail minutieux et de bons conseils.", "d": "octobre 2020"}, {"t": "Électricien de bons conseils, les devis sont rapides contrairement à d'autres. Le travail est rapide et de qualité.", "d": "février 2018"}]
     } };
     try {
       fetch('avis.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
@@ -436,6 +446,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}.mbar{display:none}
       const x = s.id === sel;
       return Object.assign({}, s, {
         selected: x,
+        rowCls: x ? 'svsel' : 'svoff',
         pick: () => this.setState({ sel: s.id }),
         sign: x ? '−' : '+',
         ring: x ? s.color : 'transparent',
